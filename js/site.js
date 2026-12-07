@@ -95,19 +95,46 @@ export async function setup(active) {
 // code stay in each page; set this to true to bring them back.
 export const SHOW_TRIES = false;
 
+// ---------------------------------------------------------------- CSU brand chrome
+// The same header and footer Plot Lab uses, so every practice site matches. The official
+// reversed artwork goes in img/ under these names (see img/README.md). Until it is there the
+// pages show the university name as plain text in the same place.
+const SIGNATURE = 'img/csu-signature-reversed.svg';
+const WORDMARK = 'img/csu-wordmark-reversed.svg';
+const mark = (src) => `<img src="${src}" alt="Colorado State University" onerror="this.outerHTML='<span class=&quot;sig-text&quot;>Colorado State University</span>'">`;
+
+export function footer(note) {
+  let f = document.querySelector('footer.foot');
+  if (f && f.dataset.done) return;
+  if (!f) {
+    f = document.createElement('footer');
+    f.className = 'foot';
+    f.innerHTML = `<p>${note || 'MIP 662 practice site. Colorado State University.'}</p>`;
+    document.body.append(f);
+  }
+  const inner = f.innerHTML;
+  f.innerHTML = `<div class="foot-inner"><a class="wordmark" href="https://www.colostate.edu/">${mark(WORDMARK)}</a><div class="foot-note">${inner}</div></div>`;
+  f.dataset.done = '1';
+}
+
 export function header(active) {
   const el = document.createElement('header');
   el.className = 'top';
-  el.innerHTML = `
-    <a class="brand" href="index.html">
-      <span class="brand-name">${T('common.brand')}</span>
-      <span class="brand-sub">${T('common.brandSub')}</span>
-    </a>
-    <nav class="tools" aria-label="GROMACS tools">
+  el.innerHTML = `<div class="top-inner">
+      <a class="signature" href="https://www.colostate.edu/">${mark(SIGNATURE)}</a>
+      <span class="divider" aria-hidden="true"></span>
+      <a class="identifier" href="index.html"><span class="brand-name">${T('common.brand')}</span><span class="brand-sub">${T('common.brandSub')}</span></a>
+    </div>`;
+  document.body.prepend(el);
+  const bar = document.createElement('nav');
+  bar.className = 'lessonbar';
+  bar.setAttribute('aria-label', 'GROMACS tools');
+  bar.innerHTML = `<div class="lessonbar-inner"><span class="label">Tools</span><div class="tools">
       <a class="tool${active === 'index' ? ' on' : ''}" href="index.html">${T('common.navWorkflow')}</a>
       ${PAGES.map(p => `<a class="tool${p.tool === active ? ' on' : ''}" href="${p.tool}.html" title="${esc(Tplain('nav.' + p.tool))}"${p.tool === active ? ' aria-current="page"' : ''}>${p.tool}</a>`).join('')}
-    </nav>`;
-  document.body.prepend(el);
+    </div></div>`;
+  el.after(bar);
+  footer();
 }
 
 export async function loadSystems() {
