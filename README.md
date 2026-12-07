@@ -6,7 +6,7 @@ lysozyme (globular) and magainin 2 (a long helix). Every screen of output on the
 real GROMACS runs of those commands (both systems: GROMACS 2026.4 on UncleBen).
 
 Students type each command at the command line and press Enter, the same way they will on
-Geiss-01. When a command asks a question (pdb2gmx, genion, trjconv), the page prints the question
+bgeissgpu-01. When a command asks a question (pdb2gmx, genion, trjconv), the page prints the question
 the way GROMACS does and waits for the student to type an answer in the terminal. The course
 script answers these with `<<EOF` blocks. The workflow page shows each question and the script's
 answer.
@@ -65,7 +65,7 @@ that the editconf page prints the same lines and writes the same box, and that e
 the workflow parses and rebuilds exactly. Regenerate the fixtures on a machine with GROMACS
 with `bash tools/make-fixtures.sh > tests/fixtures/editconf.json`.
 
-## Replacing the runs (UncleBen or Geiss-01)
+## Replacing the runs (UncleBen or bgeissgpu-01)
 
 The data in `data/<system>/` was made on a 4-core test machine with stand-in `.mdp` files
 (`workflow/Functions/`). To use your own runs:
