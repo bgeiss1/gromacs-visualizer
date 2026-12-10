@@ -13,7 +13,7 @@ const CUTOFF = 1.0; // nm, the usual short-range cutoff in the course .mdp files
 
 const TRIES = [
   {
-    title: 'Add half a nanometre on every side',
+    title: 'Add half a nanometer on every side',
     cmd: 'gmx editconf -f lysozyme_processed.gro -o lysozyme_newbox.gro -c -d 1.0 -bt cubic',
     ask: 'Note the box volume, then drag <code>-d</code> to 1.5. How much bigger does the box get?',
     answer: 'From 371.6 to 549.3 nm³, almost 50% more, and roughly 5,900 extra waters to simulate. Volume grows with the cube of the box length, so a small change to <code>-d</code> costs a lot of computer time.'
@@ -27,7 +27,7 @@ const TRIES = [
   {
     title: 'A long peptide in a fitted box',
     cmd: 'gmx editconf -f magainin2_processed.gro -o magainin2_newbox.gro -c -d 1.0',
-    ask: 'There is no <code>-bt</code>. Read the warning GROMACS prints, then turn on the neighbouring copies. What could go wrong once the helix starts to tumble?',
+    ask: 'There is no <code>-bt</code>. Read the warning GROMACS prints, then turn on the neighboring copies. What could go wrong once the helix starts to tumble?',
     answer: 'The box is fitted to each axis (5.0 × 4.1 × 4.7 nm). The helix is 3.8 nm long, so if it turns to point along y, its ends sit only about 0.3 nm from its own copy, well inside the 1.0 nm cutoff. A cubic or dodecahedral box is sized from the diameter, so it keeps a 2 nm gap whichever way the helix points.'
   },
   {

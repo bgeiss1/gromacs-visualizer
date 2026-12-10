@@ -20,7 +20,7 @@ const TRIES = [
     answer: 'Yes: <code>-d</code> switches centering on by itself. Drag <code>-d</code> down to 1.0 and the volume falls from 597.5 to 286.1 nm³, about 10,000 fewer waters to simulate. 2 nm is generous; 1.0 to 1.2 nm is the usual minimum.'
   },
   {
-    title: 'Add half a nanometre on every side',
+    title: 'Add half a nanometer on every side',
     cmd: 'gmx editconf -f lysozyme.gro -o lysozyme_b4soln.gro -c -d 1.0 -bt cubic',
     ask: 'Note the box volume, then drag <code>-d</code> to 1.5. How much bigger does the box get?',
     answer: 'From 371.8 to 549.4 nm³, almost 50% more, and roughly 5,900 extra waters to simulate. Volume grows with the cube of the box length, so a small change to <code>-d</code> costs a lot of computer time.'
@@ -34,7 +34,7 @@ const TRIES = [
   {
     title: 'A long peptide in a fitted box',
     cmd: 'gmx editconf -f magainin2.gro -o magainin2_b4soln.gro -c -d 1.0',
-    ask: 'There is no <code>-bt</code>. Read the warning GROMACS prints, then turn on the neighbouring copies. What could go wrong once the helix starts to tumble?',
+    ask: 'There is no <code>-bt</code>. Read the warning GROMACS prints, then turn on the neighboring copies. What could go wrong once the helix starts to tumble?',
     answer: 'The box is fitted to each axis (5.0 × 4.1 × 4.7 nm). The helix is 3.8 nm long, so if it turns to point along y, its ends sit only about 0.3 nm from its own copy, well inside the 1.0 nm cutoff. A cubic, dodecahedral or octahedral box is sized from the diameter, so it keeps a 2 nm gap whichever way the helix points.'
   },
   {
@@ -47,7 +47,7 @@ const TRIES = [
     title: 'A shape with no size',
     cmd: 'gmx editconf -f lysozyme.gro -o lysozyme_b4soln.gro -bt cubic',
     ask: 'Why didn\'t the box become a cube?',
-    answer: '<code>-bt</code> only names the shape. Without <code>-d</code> or <code>-box</code>, GROMACS keeps the box from the input file. pdb2gmx wrote a box that just fits the protein (3.9 × 3.4 × 4.5 nm), so every atom near the edge touches its neighbouring copy.'
+    answer: '<code>-bt</code> only names the shape. Without <code>-d</code> or <code>-box</code>, GROMACS keeps the box from the input file. pdb2gmx wrote a box that just fits the protein (3.9 × 3.4 × 4.5 nm), so every atom near the edge touches its neighboring copy.'
   },
   {
     title: 'Read the error',

@@ -27,7 +27,7 @@ const TRIES = [
     title: 'Too much water',
     cmd: 'gmx trjconv -f magainin2_longmd.xtc -s magainin2_longmd.tpr -dt 10 -ur compact -center -pbc nojump -o magainin2_longmd_nojump.xtc', stdin: '4\n0',
     ask: 'The script answers <code>0</code> for the output group. Compare the file size with output group <code>1</code>. How big would 100 ns be?',
-    answer: 'Group 0 (System) keeps all 35,315 atoms, mostly water: about 100 times the size of the peptide alone. For 100 ns at this frame rate that is hundreds of MB instead of a few. If you only want to watch the protein, write group 1 (Protein); keep the full system only if you will analyse the water or ions.'
+    answer: 'Group 0 (System) keeps all 35,315 atoms, mostly water: about 100 times the size of the peptide alone. For 100 ns at this frame rate that is hundreds of MB instead of a few. If you only want to watch the protein, write group 1 (Protein); keep the full system only if you will analyze the water or ions.'
   },
   {
     title: 'Hold still',
