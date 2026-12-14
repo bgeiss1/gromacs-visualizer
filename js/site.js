@@ -9,10 +9,10 @@ export const WATER = 'tip3p';
 export const PAGES = [
   { tool: 'pdb2gmx', title: 'Build the topology' },
   { tool: 'editconf', title: 'Make the box' },
-  { tool: 'grompp', title: 'Package a run' },
-  { tool: 'mdrun', title: 'Run it' },
   { tool: 'solvate', title: 'Add water' },
+  { tool: 'grompp', title: 'Package a run' },
   { tool: 'genion', title: 'Add ions' },
+  { tool: 'mdrun', title: 'Run it' },
   { tool: 'trjconv', title: 'Clean up the trajectory' }
 ];
 
@@ -130,8 +130,7 @@ export function header(active) {
   bar.className = 'lessonbar';
   bar.setAttribute('aria-label', 'GROMACS tools');
   bar.innerHTML = `<div class="lessonbar-inner"><span class="label">Tools</span><div class="tools">
-      <a class="tool${active === 'index' ? ' on' : ''}" href="index.html">${T('common.navWorkflow')}</a>
-      ${PAGES.map(p => `<a class="tool${p.tool === active ? ' on' : ''}" href="${p.tool}.html" title="${esc(Tplain('nav.' + p.tool))}"${p.tool === active ? ' aria-current="page"' : ''}>${p.tool}</a>`).join('')}
+      ${PAGES.map((p, i) => `<a class="tool${p.tool === active ? ' on' : ''}" href="${p.tool}.html" title="${esc(p.tool + ': ' + Tplain('nav.' + p.tool))}" aria-label="${esc(p.tool)}"${p.tool === active ? ' aria-current="page"' : ''}>${i + 1}</a>`).join('')}
     </div></div>`;
   el.after(bar);
   footer();
